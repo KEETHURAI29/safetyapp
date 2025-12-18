@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -48,7 +49,7 @@ export function DashboardNav() {
       <SidebarContent className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton
+             <SidebarMenuButton
               asChild
               isActive={pathname === "/dashboard"}
               tooltip="Dashboard"
