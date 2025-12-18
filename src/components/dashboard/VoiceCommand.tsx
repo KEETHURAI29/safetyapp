@@ -6,10 +6,6 @@ import { Mic, MicOff, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { activateSosWithVoiceCommand } from "@/ai/flows/voice-command-sos";
 
-// Type assertion for SpeechRecognition
-const SpeechRecognition =
-  (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-
 export function VoiceCommand() {
   const [isListening, setIsListening] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -18,6 +14,9 @@ export function VoiceCommand() {
   const { toast } = useToast();
 
   useEffect(() => {
+    const SpeechRecognition =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+
     if (SpeechRecognition) {
       setIsAvailable(true);
       const recognition = new SpeechRecognition();
