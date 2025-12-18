@@ -48,48 +48,52 @@ export function DashboardNav() {
       <SidebarContent className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/dashboard" legacyBehavior passHref>
-              <SidebarMenuButton
-                isActive={pathname === "/dashboard"}
-                tooltip="Dashboard"
-              >
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === "/dashboard"}
+              tooltip="Dashboard"
+            >
+              <Link href="/dashboard">
                 <LayoutGrid />
                 <span>Dashboard</span>
-              </SidebarMenuButton>
-            </Link>
+              </Link>
+            </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/dashboard/contacts" legacyBehavior passHref>
-              <SidebarMenuButton
-                isActive={pathname === "/dashboard/contacts"}
-                tooltip="Contacts"
-              >
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === "/dashboard/contacts"}
+              tooltip="Contacts"
+            >
+              <Link href="/dashboard/contacts">
                 <Users />
                 <span>Emergency Contacts</span>
-              </SidebarMenuButton>
-            </Link>
+              </Link>
+            </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/dashboard/safe-places" legacyBehavior passHref>
-              <SidebarMenuButton
-                isActive={pathname === "/dashboard/safe-places"}
-                tooltip="Safe Places"
-              >
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === "/dashboard/safe-places"}
+              tooltip="Safe Places"
+            >
+              <Link href="/dashboard/safe-places">
                 <MapPin />
                 <span>Nearby Safe Places</span>
-              </SidebarMenuButton>
-            </Link>
+              </Link>
+            </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/fake-call" legacyBehavior passHref>
-              <SidebarMenuButton
-                isActive={pathname === "/fake-call"}
-                tooltip="Fake Call"
-              >
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === "/fake-call"}
+              tooltip="Fake Call"
+            >
+              <Link href="/fake-call">
                 <Phone />
                 <span>Simulate Call</span>
-              </SidebarMenuButton>
-            </Link>
+              </Link>
+            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
