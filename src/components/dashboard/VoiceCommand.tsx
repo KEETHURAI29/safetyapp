@@ -58,11 +58,13 @@ export function VoiceCommand() {
 
       recognition.onerror = (event: any) => {
         console.error("Speech recognition error:", event.error);
-        toast({
-          title: "Voice Recognition Error",
-          description: `Error: ${event.error}. Please try again.`,
-          variant: "destructive",
-        });
+        if (event.error !== 'no-speech') {
+          toast({
+            title: "Voice Recognition Error",
+            description: `Error: ${event.error}. Please try again.`,
+            variant: "destructive",
+          });
+        }
         setIsListening(false);
         setIsProcessing(false);
       };
